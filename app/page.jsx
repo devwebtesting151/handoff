@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-
+import { HandoffReceipts, useReceipts } from "./HandoffReceipt";
 /* ───────────────────────── helpers ───────────────────────── */
 
 async function api(path, opts = {}) {
@@ -115,9 +115,7 @@ const inputCls =
 function Brand() {
   return (
     <div className="flex items-center gap-2.5">
-      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#e8ff47,#47d4ff)] text-black">
-        <Icon name="link" className="h-4 w-4" />
-      </span>
+      <img src="/logo.jpg" alt="" className="h-7 w-7 rounded-lg object-contain" />
       <span className="text-[17px] font-semibold tracking-tight text-white">Handoff</span>
     </div>
   );
@@ -174,7 +172,7 @@ export default function Home() {
   const [links, setLinks] = useState([]); // in memory only
   const [toast, setToast] = useState("");
     const [now, setNow] = useState(0); // real time is set on the client in the effect below
-
+const receipts = useReceipts(user?.id);
   useEffect(() => {
     setNow(Date.now());
     const t = setInterval(() => setNow(Date.now()), 30000);
@@ -261,6 +259,7 @@ export default function Home() {
       });
       const link = { key: `${project.id}-${d.expiresAt}`, name: project.name, ...d };
       setLinks((prev) => [link, ...prev]);
+      receipts.add(project, user.username || user.name);
       setModal((m) => (m && m.project.id === project.id ? { project, phase: "done", link } : m));
     } catch (err) {
       if (err.status === 401) return handleError(err);
@@ -539,6 +538,8 @@ export default function Home() {
             </div>
           </section>
         )}
+
+        <HandoffReceipts {...receipts} />
 
         {/* projects */}
         <section className="mt-8">
