@@ -36,7 +36,7 @@ export function printReceipt(r, owners, checks) {
 <tfoot><tr><td class="space"></td></tr></tfoot><tbody><tr><td class="body">
   <div class="bar"></div>
     <div class="brand" style="display:flex;align-items:center;gap:8px">
-    <img src="${window.location.origin}/logo.jpg" alt=""
+    <img src="${window.location.origin}/logo.JPG" alt=""
       style="width:32px;height:32px;object-fit:contain;border-radius:8px">
     <span>Handoff</span>
   </div>

@@ -115,7 +115,7 @@ const inputCls =
 function Brand() {
   return (
     <div className="flex items-center gap-2.5">
-      <img src="/logo.jpg" alt="" className="h-7 w-7 rounded-lg object-contain" />
+      <img src="/logo.JPG" alt="" className="h-7 w-7 rounded-lg object-contain" />
       <span className="text-[17px] font-semibold tracking-tight text-white">Handoff</span>
     </div>
   );
